@@ -29,6 +29,21 @@ class Test_URL(unittest.TestCase):
         """invalid protocol specified"""
         self.assertRaises(ValueError, serial.serial_for_url, "imnotknown://")
 
+    def test_hwgrep_n_first(self):
+        """hwgrep:// option n=1 must select the first match (documented),
+        not be rejected as out of range."""
+        from serial.urlhandler import protocol_hwgrep
+        handler = protocol_hwgrep.Serial(None)
+        # Use a regexp that matches no real port so that option parsing must
+        # complete and the handler then reports "no ports found" via a
+        # SerialException -- NOT a ValueError from the option check.
+        bogus = 'hwgrep://__pyserial_no_such_port__&n={}'
+        with self.assertRaises(serial.SerialException) as ctx:
+            handler.from_url(bogus.format(1))
+        self.assertNotIsInstance(ctx.exception, ValueError)
+        # n=0 is still invalid and must be rejected with a ValueError.
+        self.assertRaises(ValueError, handler.from_url, bogus.format(0))
+
     def test_custom_url(self):
         """custom protocol handlers"""
         # it's unknown
