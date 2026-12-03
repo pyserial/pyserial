@@ -69,6 +69,32 @@ class Test_URL(unittest.TestCase):
         port.from_url('socket://localhost:7000')
         self.assertEqual(port._connect_timeout, 5)
 
+    def test_socket_invalid_scheme_error_message(self):
+        """Invalid schemes retain readable socket URL help."""
+        from serial.urlhandler import protocol_socket
+
+        port = protocol_socket.Serial()
+        with self.assertRaises(serial.SerialException) as error:
+            port.from_url('invalid://localhost:7000')
+        self.assertEqual(
+            str(error.exception),
+            'expected a string in the form '
+            '"socket://<host>:<port>[?logging={debug|info|warning|error}&connect_timeout=<seconds>]": '
+            "not starting with socket:// ('invalid')")
+
+    def test_socket_unknown_option_error_message(self):
+        """Unknown options retain readable socket URL help."""
+        from serial.urlhandler import protocol_socket
+
+        port = protocol_socket.Serial()
+        with self.assertRaises(serial.SerialException) as error:
+            port.from_url('socket://localhost:7000?unknown=1')
+        self.assertEqual(
+            str(error.exception),
+            'expected a string in the form '
+            '"socket://<host>:<port>[?logging={debug|info|warning|error}&connect_timeout=<seconds>]": '
+            "unknown option: 'unknown'")
+
     def test_socket_connect_timeout_used_by_open(self):
         """The URL setting must reach the actual socket connection attempt."""
         from serial.urlhandler import protocol_socket
