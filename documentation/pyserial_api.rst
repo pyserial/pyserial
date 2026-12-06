@@ -688,11 +688,11 @@ Native ports
 
         .. deprecated:: 3.0 see :attr:`break_condition`
 
-    .. method:: setRTS(level=True)
+    .. method:: setRTS(value=1)
 
         .. deprecated:: 3.0 see :attr:`rts`
 
-    .. method:: setDTR(level=True)
+    .. method:: setDTR(value=1)
 
         .. deprecated:: 3.0 see :attr:`dtr`
 
@@ -909,12 +909,12 @@ on regular serial ports (``serial.rs485`` needs to be imported).
     .. note:: Each new client connection must create a new instance as this
               object (and the :rfc:`2217` protocol) has internal state.
 
-    .. method:: __init__(serial_port, connection, debug_output=False)
+    .. method:: __init__(serial_port, connection, logger=None)
 
         :param serial_port: a :class:`Serial` instance that is managed.
         :param connection: an object implementing :meth:`write`, used to write
             to the network.
-        :param debug_output: enables debug messages: a :class:`logging.Logger`
+        :param logger: enables debug messages: a :class:`logging.Logger`
             instance or None.
 
         Initializes the Manager and starts negotiating with client in Telnet
@@ -932,7 +932,7 @@ on regular serial ports (``serial.rs485`` needs to be imported).
         raw form (:meth:`escape` must not be used) as it is used to send Telnet
         and :rfc:`2217` control commands.
 
-        For diagnostics of the connection or the implementation, *debug_output*
+        For diagnostics of the connection or the implementation, *logger*
         can be set to an instance of a :class:`logging.Logger` (e.g.
         ``logging.getLogger('rfc2217.server')``). The caller should configure
         the logger using ``setLevel`` for the desired detail level of the logs.
@@ -1083,9 +1083,9 @@ Module functions and attributes
     .. versionadded:: 2.6
 
 
-.. function:: to_bytes(sequence)
+.. function:: to_bytes(seq)
 
-    :param sequence: bytes, bytearray or memoryview
+    :param seq: bytes, bytearray or memoryview
     :returns: an instance of ``bytes``
 
     Convert a sequence to a ``bytes`` type. This is used to write code that is
@@ -1099,9 +1099,9 @@ Module functions and attributes
 
     .. versionadded:: 2.5
 
-.. function:: iterbytes(sequence)
+.. function:: iterbytes(b)
 
-    :param sequence: bytes, bytearray or memoryview
+    :param b: bytes, bytearray or memoryview
     :returns: a generator that yields bytes
 
     Some versions of Python (3.x) would return integers instead of bytes when
