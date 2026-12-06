@@ -27,7 +27,7 @@ def numsplit(text: str) -> tuple[tuple[int, ...], ...]:
             try:
                 result.append((int(group),))
             except ValueError:
-                result.append(tuple(b for b in group.encode('utf-8')))
+                result.append(tuple(b for b in group.encode('utf-8', 'surrogatepass')))
     return tuple(result)
 
 
