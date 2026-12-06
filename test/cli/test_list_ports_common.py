@@ -191,6 +191,7 @@ def test_list_links(symlink, device):
         ("port_a", "port_b"),
         ("port1", "port2"),
         ("port9", "port10"),
+        ("tty\udcff2", "tty\udcff10"),
         ("1", "a"),
         ("", "x"),
     )
