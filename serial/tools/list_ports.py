@@ -88,7 +88,10 @@ def main() -> None:
     if args.regexp:
         if not args.quiet:
             sys.stderr.write(f"Filtered list with regexp: {args.regexp!r}\n")
-        found = list(grep(args.regexp, include_links=args.include_links))
+        try:
+            found = list(grep(args.regexp, include_links=args.include_links))
+        except re.error as exc:
+            parser.error(f'invalid regular expression {args.regexp!r}: {exc}')
     else:
         found = list(comports(include_links=args.include_links))
     found.sort()

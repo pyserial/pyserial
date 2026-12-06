@@ -189,3 +189,12 @@ def test_n_arg_out_of_range(set_cli_args, capsys, comports, n_arg):
     stdout, stderr = capsys.readouterr()
     assert stdout == ""
     assert stderr.strip().lower() == "no ports found"
+
+
+def test_invalid_regex(set_cli_args, capsys, comports):
+    set_cli_args("[")
+    with pytest.raises(SystemExit) as error:
+        list_ports.main()
+    assert error.value.code == 2
+    assert "invalid regular expression '['" in capsys.readouterr().err
+    assert comports.call_count == 0
