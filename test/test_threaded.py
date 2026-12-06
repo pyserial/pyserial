@@ -21,6 +21,21 @@ PORT = 'loop://'
 class TestThreaded(unittest.TestCase):
     """Test serial.threaded related functionality"""
 
+    def test_packetizer_discards_partial_packet_on_disconnect(self):
+        packets = []
+
+        class Recorder(serial.threaded.Packetizer):
+            def handle_packet(self, packet):
+                packets.append(bytes(packet))
+
+        recorder = Recorder()
+        recorder.connection_made(object())
+        recorder.data_received(b'partial')
+        recorder.connection_lost(None)
+        recorder.connection_made(object())
+        recorder.data_received(b'new\0')
+        self.assertEqual(packets, [b'new'])
+
     def test_line_reader(self):
         """simple test of line reader class"""
 
