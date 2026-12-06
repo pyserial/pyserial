@@ -265,7 +265,7 @@ Native ports
 
     .. attribute:: rts
 
-        :setter: Set the state of the RTS line
+        :setter: Set the state of the RTS (Request to Send) line
         :getter: Return the state of the RTS line
         :type: bool
 
@@ -275,7 +275,7 @@ Native ports
 
     .. attribute:: dtr
 
-        :setter: Set the state of the DTR line
+        :setter: Set the state of the DTR (Data Terminal Ready) line
         :getter: Return the state of the DTR line
         :type: bool
 
@@ -294,28 +294,28 @@ Native ports
 
     .. attribute:: cts
 
-        :getter: Get the state of the CTS line
+        :getter: Get the state of the CTS (Clear to Send) line
         :type: bool
 
         Return the state of the CTS line.
 
     .. attribute:: dsr
 
-        :getter: Get the state of the DSR line
+        :getter: Get the state of the DSR (Data Set Ready) line
         :type: bool
 
         Return the state of the DSR line.
 
     .. attribute:: ri
 
-        :getter: Get the state of the RI line
+        :getter: Get the state of the RI (Ring Indicator) line
         :type: bool
 
         Return the state of the RI line.
 
     .. attribute:: cd
 
-        :getter: Get the state of the CD line
+        :getter: Get the state of the CD (Carrier Detect) line
         :type: bool
 
         Return the state of the CD line
