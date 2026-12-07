@@ -540,16 +540,14 @@ class SerialBase(io.RawIOBase):
         return False
 
     def readinto(self, b):
-        data = self.read(len(b))
-        n = len(data)
-        try:
-            b[:n] = data
-        except TypeError as err:
-            import array
-            if not isinstance(b, array.array):
-                raise err
-            b[:n] = array.array('b', data)
-        return n
+        view = memoryview(b)
+        if view.readonly:
+            raise TypeError("readinto() requires a writable buffer")
+        if view.ndim != 1 or view.format != 'B':
+            view = view.cast('B')
+        data = self.read(len(view))
+        view[:len(data)] = data
+        return len(data)
 
     def close(self):
         # Do not call RawIOBase.close() as that will try to flush().
