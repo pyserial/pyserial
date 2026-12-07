@@ -184,15 +184,19 @@ class ReaderThread(threading.Thread):
 
     def run(self):
         """Reader loop"""
-        if not hasattr(self.serial, 'cancel_read'):
-            self.serial.timeout = 1
-        self.protocol = self.protocol_factory()
         try:
+            if not hasattr(self.serial, 'cancel_read'):
+                self.serial.timeout = 1
+            self.protocol = self.protocol_factory()
             self.protocol.connection_made(self)
         except Exception as e:
             self.alive = False
-            self.protocol.connection_lost(e)
-            self._connection_made.set()
+            try:
+                if self.protocol is None:
+                    raise
+                self.protocol.connection_lost(e)
+            finally:
+                self._connection_made.set()
             return
         error = None
         self._connection_made.set()

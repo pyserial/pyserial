@@ -21,6 +21,24 @@ PORT = 'loop://'
 class TestThreaded(unittest.TestCase):
     """Test serial.threaded related functionality"""
 
+    def test_startup_failure_releases_waiters(self):
+        class BrokenProtocol(serial.threaded.Protocol):
+            def connection_made(self, transport):
+                raise ValueError("setup failed")
+
+        def broken_factory():
+            raise ValueError("setup failed")
+
+        for factory in (BrokenProtocol, broken_factory):
+            with self.subTest(factory=factory):
+                with serial.serial_for_url(PORT) as port:
+                    reader = serial.threaded.ReaderThread(port, factory)
+                    with self.assertRaisesRegex(ValueError, "setup failed"):
+                        reader.run()
+                    self.assertTrue(reader._connection_made.is_set())
+                    with self.assertRaises(RuntimeError):
+                        reader.connect()
+
     def test_line_reader(self):
         """simple test of line reader class"""
 
