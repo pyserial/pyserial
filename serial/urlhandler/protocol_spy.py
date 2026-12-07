@@ -22,6 +22,7 @@
 
 from __future__ import absolute_import
 
+import io
 import logging
 import sys
 import time
@@ -80,21 +81,26 @@ class FormatRaw(object):
     def __init__(self, output, color):
         self.output = output
         self.color = color
-        self.rx_color = '\x1b[32m'
-        self.tx_color = '\x1b[31m'
+        self.rx_color = b'\x1b[32m'
+        self.tx_color = b'\x1b[31m'
+
+    def _write(self, data):
+        # Redirected stderr may be a text-only stream such as StringIO.
+        stream = getattr(self.output, "buffer", self.output)
+        stream.write(data.decode() if isinstance(stream, io.TextIOBase) else data)
 
     def rx(self, data):
         """show received data"""
         if self.color:
-            self.output.write(self.rx_color)
-        self.output.write(data.decode())
+            self._write(self.rx_color)
+        self._write(data)
         self.output.flush()
 
     def tx(self, data):
         """show transmitted data"""
         if self.color:
-            self.output.write(self.tx_color)
-        self.output.write(data.decode())
+            self._write(self.tx_color)
+        self._write(data)
         self.output.flush()
 
     def control(self, name, value):
