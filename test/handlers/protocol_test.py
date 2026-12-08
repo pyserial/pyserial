@@ -6,7 +6,7 @@
 # This module implements a URL dummy handler for serial_for_url.
 #
 # (C) 2011 Chris Liechti <cliechti@gmx.net>
-# this is distributed under a free software license, see license.txt
+# this is distributed under a free software license, see LICENSE
 #
 # URL format:    test://
 
