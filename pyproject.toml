@@ -6,6 +6,7 @@ authors = [
     { name = "Chris Liechti", email = "cliechti@gmx.net" },
 ]
 license = "BSD-3-Clause"
+license-files = ["LICENSE"]
 readme = "README.rst"
 requires-python = ">=3.10"
 classifiers = [
