@@ -17,6 +17,11 @@ Unreleased
 - Remove support for Jython.
 - Remove support for IronPython.
 
+**Bugfixes**
+
+- rfc2217: ignore COM-PORT-OPTION answers that were not requested (as sent
+  by ser2net) instead of raising in the reader thread.
+
 
 .. _changelog-3.5:
 
