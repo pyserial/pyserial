@@ -853,7 +853,11 @@ class Serial(SerialBase):
                 for item in self._rfc2217_options.values():
                     if item.ack_option == suboption[1:2]:
                         #~ print "processing COM_PORT_OPTION: %r" % list(suboption[1:])
-                        item.check_answer(bytes(suboption[2:]))
+                        if item.state == REQUESTED:
+                            item.check_answer(bytes(suboption[2:]))
+                        elif self.logger:
+                            # e.g. ser2net repeats answers unrequested
+                            self.logger.debug("ignoring unrequested answer: {!r}".format(suboption))
                         break
                 else:
                     if self.logger:
