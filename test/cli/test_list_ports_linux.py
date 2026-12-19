@@ -61,3 +61,23 @@ def test_link_without_sysfs_has_one_link_marker(fs):
     assert linked.location is None
     assert linked.device == str(alias)
     assert linked.hwid.count("LINK=") == 1
+
+
+@pytest.mark.parametrize("pnp_id,expected", [(None, "n/a"), ("", "n/a"), ("PNP0501", "PNP0501")])
+def test_pnp_link_with_optional_id(fs, pnp_id, expected):
+    from serial.tools.list_ports_linux import comports
+
+    fs.create_file("/proc/tty/drivers", contents="serial /dev/ttyS 4 64-111 serial\n")
+    fs.create_file("/dev/ttyS0")
+    fs.create_symlink("/dev/navigation", "ttyS0")
+    device = Path("/sys/devices/PNP0501:00")
+    fs.create_dir(device)
+    fs.create_symlink("/sys/class/tty/ttyS0/device", device)
+    (device / "subsystem").symlink_to("/sys/bus/pnp")
+    if pnp_id is not None:
+        (device / "id").write_text(pnp_id + "\n")
+
+    found = {p.device: p.hwid for p in comports(include_links=True)}
+    assert found == {"/dev/ttyS0": expected, "/dev/navigation": expected + " LINK=/dev/ttyS0"}
+    assert [p.hwid for p in comports()] == [expected]
+    assert comports(include_links=True, hide_subsystems=["pnp"]) == []

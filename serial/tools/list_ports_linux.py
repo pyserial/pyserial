@@ -69,7 +69,7 @@ class SysFS(list_ports_common.ListPortInfo):
         #~ elif self.subsystem in ('pnp', 'amba'):  # PCI based devices, raspi
         elif self.subsystem == 'pnp':  # PCI based devices
             self.description = self.name
-            self.hwid = self.read_line(self.device_path, 'id')
+            self.hwid = self.read_line(self.device_path, 'id') or self.hwid
         elif self.subsystem == 'amba':  # raspi
             self.description = self.name
             self.hwid = os.path.basename(self.device_path)
